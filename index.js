@@ -1,20 +1,25 @@
-const express = require('express')
-const mongoose = require('mongoose')
-const jsonwebtoken = require('jsonwebtoken')
+const express = require("express");
+const mongoose = require("mongoose");
+const jsonwebtoken = require("jsonwebtoken");
 const app = express();
+require("dotenv").config();
+const { userRouter } = require("./routers/user");
+const { adminRouter } = require("./routers/admin");
+const { courseRouter } = require("./routers/course");
 
-const {userRouter} = require('./routers/user');
-const {adminRouter} = require('./routers/admin');
-const {courseRouter} = require('./routers/course');
+//console.log(process.env.MONGO_URL);
 
-app.use('/api/v1/user',userRouter)
-app.use('/api/v2/admin',adminRouter);
-app.use('/api/v3/course',courseRouter);
+// 🔹 Middleware
+app.use(express.json());
 
+app.use("/api/v1/user", userRouter);
+app.use("/api/v1/admin", adminRouter);
+app.use("/api/v1/course", courseRouter);
 
-function main(){
-    app.listen(3000,(req,res)=>{
-        console.log("Connect Sucessfully");
-    })
+async function main() {
+  await mongoose.connect(process.env.MONGO_URL);
+  app.listen(3000, (req, res) => {
+    console.log("Connect Successfully");
+  });
 }
 main();
